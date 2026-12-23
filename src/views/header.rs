@@ -55,7 +55,7 @@ pub fn render(
                         .flex_wrap()
                         .gap_2()
                         .child(
-                            Badge::new(t(cx, format::layout_key(device.info.layout)))
+                            Badge::new(format::layout_name(device.info.layout, i18n))
                                 .icon(IconName::Gamepad),
                         )
                         .when_some(device.info.vid_pid(), |d, ids| {

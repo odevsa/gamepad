@@ -25,6 +25,7 @@ pick one, and know what it is (model, layout, connection/battery).
 | FR-001-10 | Each sidebar entry shows an icon with a tooltip telling whether the device is wired or wireless. Bluetooth is always wireless; otherwise a device running on battery is wireless, and one on USB, charging or without a battery is wired. When it cannot be told, no icon is shown. | unit + manual |
 | FR-001-11 | The header shows the connection (wired / wireless) and, when known, the battery (% / charging / charged); with neither known it shows "power unknown". A Bluetooth device whose battery the OS does not report is never shown as wired. | unit + manual |
 | FR-001-12 | The empty-state illustration is its own neutral drawing, not a layout: every line has the same colour, buttons have no letters or tints, and the shoulder buttons are only a subtle outline peeking out behind the body. | unit (shapes) + manual |
+| FR-001-13 | On Linux, a controller that is present but not accessible appears in the list as soon as access is granted, without reopening the app; the other controllers stay in the list and the selection does not change. Nothing is polled for this. Example: `joycond` keeps a Joy-Con closed until the user chooses single (SL + SR) or pair (L + R) use. | unit + manual |
 
 ## 4. Acceptance criteria
 ```gherkin
@@ -62,7 +63,8 @@ Scenario: Bluetooth controller without battery information
 | FR-001-07 | `crates/gamepad-core/src/device.rs`, `src/views/sidebar.rs` | `device::tests` |
 | FR-001-10 | `crates/gamepad-core/src/device.rs`, `crates/gamepad-infra/src/convert.rs`, `src/views/sidebar.rs` | `device::tests`, `convert::tests` |
 | FR-001-11 | `crates/gamepad-infra/src/convert.rs`, `src/views/{format,header}.rs` | `convert::tests`, `format::tests` |
-| FR-001-12 | `src/views/controller/{geometry,painter}.rs`, `src/views/shell.rs` | `geometry::tests` |
+| FR-001-12 | `crates/gamepad-core/src/layout/illustration.rs`, `src/views/controller/painter.rs`, `src/views/shell.rs` | `layout::illustration::tests` |
+| FR-001-13 | `crates/gamepad-infra/src/late_access.rs` (temporary, ADR-0011) | `late_access::tests` |
 
 ## Amendments
 | Date | Change | Reason |
@@ -70,3 +72,4 @@ Scenario: Bluetooth controller without battery information
 | 2026-12-21 | FR-001-09 → power info is refreshed on connect and every 30 s by the backend thread for all connected devices. | Cheaper and simpler than per-selection timers; no UI timer is involved. |
 | 2026-12-22 | FR-001-10 and FR-001-11 added; they replace the power state part of FR-001-07. | Product owner request: Bluetooth pads were shown as "Wired"; the list must tell wired from wireless. |
 | 2026-12-22 | FR-001-12 added. | Product owner request: the empty state looked like a specific pad (Xbox colours, L1/R1 labels). |
+| 2026-12-23 | FR-001-13 added. | Product owner: single Joy-Cons under `joycond` only appeared after reopening the app. The solution is a workaround for gilrs, to be removed (ADR-0011). |

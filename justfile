@@ -22,7 +22,7 @@ dev-release:
 
 # Export the controller drawings of every layout as SVG into target/geometry-preview/
 preview-geometry:
-    GAMEPAD_PREVIEW_DIR="$PWD/target/geometry-preview" cargo test -q --bin gamepad export_svg_previews_when_requested
+    GAMEPAD_PREVIEW_DIR="$PWD/target/geometry-preview" cargo test -q -p gamepad-core export_svg_previews_when_requested
     @echo "SVGs in target/geometry-preview/"
 
 # ==============================================================================

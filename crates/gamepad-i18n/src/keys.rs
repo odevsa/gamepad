@@ -34,20 +34,8 @@ text_keys! {
     TabDiagnostics,
 
     // ── Device header ───────────────────────────────────────────────────────
-    /// Layout family: Xbox.
-    LayoutXbox,
-    /// Layout family: Xbox 360.
-    LayoutXbox360,
-    /// Layout family: PlayStation.
-    LayoutPlayStation,
-    /// Layout family: PlayStation 3.
-    LayoutPlayStation3,
-    /// Layout family: Nintendo.
-    LayoutNintendo,
-    /// Layout family: single left Joy-Con.
-    LayoutJoyConLeft,
-    /// Layout family: single right Joy-Con.
-    LayoutJoyConRight,
+    /// Layout family with a product name, `{name}`.
+    LayoutNamed,
     /// Layout family: generic.
     LayoutGeneric,
     /// Connection: wired (header badge, sidebar tooltip).

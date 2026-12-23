@@ -384,6 +384,9 @@ impl AppState {
                     return;
                 };
                 device.rate.record(at);
+                if !device.info.layout.has_button(button) {
+                    return; // FR-008-17
+                }
                 let edge = device.input.set_button(button, value);
                 // FR-002-16: an unrecognised device logs its raw buttons instead.
                 if let Some(edge) = edge
@@ -570,6 +573,17 @@ mod tests {
         assert_eq!(s.devices().len(), 1);
         assert_eq!(s.devices()[0].info.name, "A renamed");
         assert!(s.devices()[0].input.pressed(Button::South), "input kept");
+    }
+
+    #[test]
+    fn buttons_the_layout_lacks_are_ignored() {
+        // FR-008-17: SDL `misc1` may be another button, like Mute on a PS5 pad
+        let mut s = AppState::default();
+        connect(&mut s, 1, "Xbox");
+        let logged = s.log().iter().count();
+        s.apply_batch([button(1, Button::Capture, 1.0, 5)]);
+        assert!(!s.devices()[0].input.pressed(Button::Capture));
+        assert_eq!(s.log().iter().count(), logged);
     }
 
     #[test]

@@ -13,7 +13,7 @@ gamepad/                      # workspace root + the `gamepad` binary crate
 │   ├── main.rs               # boots gpui, wires adapters, opens the window
 │   ├── app/                  # AppModel entity, actions, keybindings, effect runner
 │   └── views/                # screens: shell, sidebar, tester, diagnostics, settings
-│       └── controller/       # line-art controller drawing (geometry is pure + tested)
+│       └── controller/       # paints the drawings of gamepad-core::layout
 ├── crates/
 │   ├── gamepad-core/         # domain + application (pure, no I/O, no gpui)
 │   ├── gamepad-i18n/         # Language, TextKey, locales (pure)
@@ -89,12 +89,11 @@ the Claude Code stop hook).
 | Effective theme / language | derived on demand: `resolve(preference, system)` | never stored |
 | Colours and design tokens | `gamepad-theme` palettes | views use semantic tokens (`theme.accent`), never `rgb(..)` |
 | User-visible text | `gamepad-i18n` `TextKey` + locale files | views call `t(TextKey::X)`, never string literals |
-| Controller visuals per layout | `src/views/controller/geometry.rs` | painter only draws what geometry describes |
+| Everything about a layout: name, labels, tints, drawing (ADR-0010) | its file in `crates/gamepad-core/src/layout/`, registered in `layouts!` | painter only draws what the geometry describes; views never branch on vendor |
 | Layout detection rules | `data/layouts.json` (+ user override file) | no vendor IDs hard-coded in Rust |
 | Input remapping | `data/sdl/` + `data/gamecontrollerdb_extra.txt` (+ user `gamecontrollerdb.txt`), applied by gilrs | no per-device remapping code |
 | Raw controls of unrecognised devices | `gamepad_core::raw::RawControls` in `AppState` | infra declares and updates them through `InputEvent`s |
 | Version | `[workspace.package] version` in `Cargo.toml` | packaging reads it; `just version X.Y.Z` |
-| Button/axis naming per layout | `gamepad_core::layout::LayoutKind` label table | views never branch on vendor |
 
 ## 5. Performance budget (NFR-PERF)
 

@@ -10,8 +10,14 @@ const EXTRA_DB: &str = include_str!("../../../data/gamecontrollerdb_extra.txt");
 ///
 /// gilrs' own copy of the database must stay disabled: it is always inserted after
 /// the lines we pass and would override the user's.
+///
+/// gilrs reports the field `misc1` as an unknown button. It is Capture on Nintendo pads
+/// and Share on the Xbox Series pad, so it is passed as `z`, which gilrs does have a
+/// button for (FR-008-17).
 pub fn sdl_mappings(user: Option<&str>) -> String {
-    [SDL_DB, EXTRA_DB, user.unwrap_or_default()].join("\n")
+    [SDL_DB, EXTRA_DB, user.unwrap_or_default()]
+        .join("\n")
+        .replace(",misc1:", ",z:")
 }
 
 #[cfg(test)]
@@ -89,6 +95,29 @@ mod tests {
             buttons.sort_unstable();
             assert_eq!(buttons, (0..11).collect::<Vec<u8>>(), "{guid}");
         }
+    }
+
+    #[test]
+    fn capture_reaches_the_app() {
+        // FR-008-17
+        let db = sdl_mappings(None);
+        for guid in [
+            "060000007e0500000820000000000000", // Joy-Con pair
+            "030000007e0500000920000011810000", // Switch Pro, USB
+            "050000007e0500000920000001800000", // Switch Pro, Bluetooth
+        ] {
+            let line = effective(&db, guid).unwrap();
+            assert!(line.split(',').any(|f| f == "z:b4"), "{guid}");
+        }
+        // Xbox Series, firmware 5.23, by cable and over Bluetooth
+        for (guid, share) in [
+            ("030000005e040000120b000023050000", "z:b11"),
+            ("050000005e040000130b000023050000", "z:b15"),
+        ] {
+            let line = effective(&db, guid).unwrap();
+            assert!(line.split(',').any(|f| f == share), "{guid}");
+        }
+        assert!(!db.contains(",misc1:"));
     }
 
     #[test]

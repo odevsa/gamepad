@@ -21,17 +21,11 @@ pub fn axis_level(v: f32) -> f32 {
     (v.clamp(-1.0, 1.0) + 1.0) / 2.0
 }
 
-/// Translation key of a layout family name.
-pub fn layout_key(layout: LayoutKind) -> TextKey {
-    match layout {
-        LayoutKind::Xbox => TextKey::LayoutXbox,
-        LayoutKind::Xbox360 => TextKey::LayoutXbox360,
-        LayoutKind::PlayStation => TextKey::LayoutPlayStation,
-        LayoutKind::PlayStation3 => TextKey::LayoutPlayStation3,
-        LayoutKind::Nintendo => TextKey::LayoutNintendo,
-        LayoutKind::JoyConLeft => TextKey::LayoutJoyConLeft,
-        LayoutKind::JoyConRight => TextKey::LayoutJoyConRight,
-        LayoutKind::Generic => TextKey::LayoutGeneric,
+/// Translated name of a layout family. Product names are the same in every language.
+pub fn layout_name(layout: LayoutKind, i18n: I18n) -> String {
+    match layout.name() {
+        Some(name) => i18n.fmt(TextKey::LayoutNamed, &[("name", name)]),
+        None => i18n.t(TextKey::LayoutGeneric).to_owned(),
     }
 }
 
@@ -131,6 +125,14 @@ mod tests {
     use super::*;
     use gamepad_core::{Bus, Guid};
     use gamepad_i18n::Language;
+
+    #[test]
+    fn layout_names_are_built_from_the_product_name() {
+        // FR-006-05
+        let i18n = I18n::new(gamepad_i18n::Language::PtBr);
+        assert_eq!(layout_name(LayoutKind::WiiUPro, i18n), "Layout Wii U Pro");
+        assert_eq!(layout_name(LayoutKind::Generic, i18n), "Layout genérico");
+    }
 
     #[test]
     fn axis_has_sign_and_three_decimals() {

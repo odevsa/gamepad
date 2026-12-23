@@ -24,7 +24,8 @@ pub(crate) fn button(b: gilrs::Button) -> Option<Button> {
         G::DPadDown => Button::DPadDown,
         G::DPadLeft => Button::DPadLeft,
         G::DPadRight => Button::DPadRight,
-        G::C | G::Z | G::Unknown => return None,
+        G::Z => Button::Capture, // see `mappings::sdl_mappings` (FR-008-17)
+        G::C | G::Unknown => return None,
     })
 }
 
@@ -130,6 +131,7 @@ mod tests {
             gilrs::Button::DPadDown,
             gilrs::Button::DPadLeft,
             gilrs::Button::DPadRight,
+            gilrs::Button::Z,
         ];
         let mut mapped: Vec<Button> = all.iter().filter_map(|b| button(*b)).collect();
         mapped.sort();

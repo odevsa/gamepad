@@ -56,11 +56,15 @@ The drawing and button labels follow the controller family:
 
 | Family             | Controllers                         | View                                            |
 | :----------------- | :---------------------------------- | :---------------------------------------------- |
-| **Xbox**           | Xbox One, Xbox Series               | Own drawing, `A` `B` `X` `Y`, `LB` / `RB`       |
+| **Xbox**           | Xbox One                            | Own drawing, `A` `B` `X` `Y`, `LB` / `RB`       |
+| **Xbox Series**    | Xbox Series X, Xbox Series S        | Own drawing, as Xbox One plus `Share`           |
 | **Xbox 360**       | Xbox 360                            | Own drawing, `Back` / `Start`                   |
-| **PlayStation**    | PlayStation 4, PlayStation 5        | DualShock 4 drawing, `✕` `○` `□` `△`            |
+| **PlayStation**    | PlayStation 4                       | DualShock 4 drawing, `✕` `○` `□` `△`            |
+| **PlayStation 5**  | DualSense                           | As PlayStation 4, with `Create`                 |
 | **PlayStation 3**  | DualShock 3, Sixaxis                | Own drawing, `Select` / `Start`                 |
-| **Nintendo**       | Switch Pro Controller, Joy-Con pair | Own drawing, Nintendo button order, `ZL` / `ZR` |
+| **Nintendo**       | Switch Pro Controller               | Own drawing, Nintendo button order, `ZL` / `ZR` |
+| **Wii U Pro**      | Wii U Pro Controller                | Own drawing, Nintendo order, `Select` / `Start` |
+| **Joy-Con pair**   | Joy-Con (L) and (R) combined        | Both in the grip; on Linux, needs [joycond](https://github.com/DanielOgorchock/joycond) |
 | **Other gamepads** | Any controller with an SDL mapping  | Generic drawing                                 |
 | **Unrecognized**   | DIY and uncommon devices            | Numbered list of all axes and buttons           |
 

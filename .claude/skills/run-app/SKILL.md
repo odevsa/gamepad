@@ -21,6 +21,15 @@ Drawings can be checked without a GUI: `just preview-geometry`.
 - [ ] Joy-Con (L) and (R), Linux over Bluetooth: each has its own upright drawing and only its
       own controls; every button (SL, SR and Capture/Home included) lights the matching
       element and up is up on the stick (FR-003-18, FR-003-19, FR-008-14).
+- [ ] Xbox Series pad: Share lights up, by cable and over Bluetooth; an Xbox One pad has no
+      Share in the drawing (FR-003-25, FR-008-17).
+- [ ] Switch Pro Controller: Capture and Home light different elements (FR-008-17).
+- [ ] Joy-Con pair, Linux with `joycond` (press L + R together to combine): one device in the
+      sidebar, drawn as both Joy-Cons in the grip; every button except SL and SR lights
+      its element, Capture included, and both sticks move (FR-003-23, FR-008-16, FR-008-17).
+- [ ] App open, Linux with `joycond`: connect a Joy-Con and hold SL + SR; it appears once,
+      without reopening the app, and the other controllers and the selection stay. Plugging
+      an ordinary controller does not log "gilrs restarted" (FR-001-13).
 - [ ] A DIY controller (no SDL mapping) lists every axis as a bar and every button as a
       circle, numbered from 1; the events panel shows the same numbers (FR-003-16, FR-003-17).
 - [ ] Hammer buttons quickly: nothing stays pressed, d-pad included (FR-002-03, FR-002-13).

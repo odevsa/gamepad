@@ -8,6 +8,8 @@
   readable.
 * The controller is line-art: `controller_line` strokes at 2 px, idle parts not
   filled, active parts filled with `accent`.
+* Shoulder buttons are always separate shapes above the controller's body, trigger on
+  top and bumper below it, even when the real pad shows them attached (FR-003-24).
 
 ## Rules
 * Every colour comes from `cx.theme().<token>`; every string from `t(TextKey::…)`.

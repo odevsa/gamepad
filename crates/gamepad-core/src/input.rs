@@ -128,6 +128,8 @@ indexed_enum! {
         DPadLeft,
         /// D-pad right.
         DPadRight,
+        /// Capture / Share button (SDL `misc1`), apart from Home / Guide (FR-008-17).
+        Capture,
     }
 }
 

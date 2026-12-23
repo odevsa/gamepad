@@ -32,8 +32,9 @@ macOS). This file is the entry point for AI agents. Read it fully before any cha
 | Colours / tokens | `crates/gamepad-theme/src/` |
 | gilrs, files, OS locale | `crates/gamepad-infra/src/` |
 | UI components + icons | `crates/gamepad-ui/src/`, `assets/icons/` |
+| Temporary workarounds for libraries | `grep -rn "WORKAROUND("`; removal steps in the ADR they cite (gilrs hot-plug: ADR-0011) |
 | Screens, wiring | `src/app/`, `src/views/` |
-| Controller drawings | `src/views/controller/geometry.rs` |
+| Controller layouts (name, labels, drawing) | `crates/gamepad-core/src/layout/`, one file per controller |
 | Layout detection data | `data/layouts.json` |
 | Button/axis mappings | `data/gamecontrollerdb_extra.txt` (ours), `data/sdl/` (upstream, do not edit) |
 

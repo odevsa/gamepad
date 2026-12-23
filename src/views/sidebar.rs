@@ -41,8 +41,8 @@ pub fn render(
     }
     for device in state.devices() {
         let subtitle = match device.info.vid_pid() {
-            Some(ids) => format!("{} · {ids}", i18n.t(format::layout_key(device.info.layout))),
-            None => i18n.t(format::layout_key(device.info.layout)).to_owned(),
+            Some(ids) => format!("{} · {ids}", format::layout_name(device.info.layout, i18n)),
+            None => format::layout_name(device.info.layout, i18n),
         };
         let selected = state.selected_id() == Some(device.id) && !state.settings_open();
         list = list.child(

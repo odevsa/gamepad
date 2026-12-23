@@ -4,6 +4,7 @@
 //! events, and sends them through an unbounded channel (FR-002-03). Rumble
 //! commands come back through a second channel (spec 009).
 
+use crate::late_access::{self, DeviceIds, Watcher};
 use crate::{convert, mappings, raw, rumble};
 use gamepad_core::layout::{DeviceIdentity, LayoutRules};
 use gamepad_core::state::RumbleConfig;
@@ -102,6 +103,7 @@ struct Backend {
     gilrs: Gilrs,
     embedded_layouts: LayoutRules,
     user_layouts: Option<LayoutRules>,
+    device_ids: DeviceIds<GamepadId>,
     ids: HashMap<DeviceId, GamepadId>,
     rumbles: HashMap<DeviceId, (rumble::Playing, Instant)>,
     powers: HashMap<DeviceId, PowerState>,
@@ -114,13 +116,15 @@ fn run(
     events: &flume::Sender<InputEvent>,
     commands: &flume::Receiver<Command>,
 ) {
+    let watcher = Watcher::spawn(); // before gilrs, so that no change is lost
     let Some(gilrs) = build_gilrs(&config) else {
         return;
     };
     let mut backend = Backend {
         gilrs,
         embedded_layouts: LayoutRules::embedded(),
-        user_layouts: config.user_layouts,
+        user_layouts: config.user_layouts.clone(),
+        device_ids: DeviceIds::new(),
         ids: HashMap::new(),
         rumbles: HashMap::new(),
         powers: HashMap::new(),
@@ -153,6 +157,15 @@ fn run(
             }
         }
 
+        // WORKAROUND(gilrs-hotplug), ADR-0011.
+        if watcher.missed_by(&backend.gilrs) {
+            for event in backend.restart_gilrs(&config) {
+                if events.send(event).is_err() {
+                    return;
+                }
+            }
+        }
+
         let Some(ev) = backend.gilrs.next_event_blocking(Some(COMMAND_LATENCY)) else {
             if events.is_disconnected() {
                 return;
@@ -160,7 +173,7 @@ fn run(
             continue;
         };
         let at = timestamp(ev.time);
-        let id = device_id(ev.id);
+        let id = backend.device_ids.get(ev.id);
         if backend.unrecognised.contains(&id)
             && let Some(event) = raw::event(&backend.gilrs.gamepad(ev.id), id, ev.event, at)
             && events.send(event).is_err()
@@ -177,10 +190,7 @@ fn run(
                 None
             }
             EventType::Disconnected => {
-                backend.ids.remove(&id);
-                backend.rumbles.remove(&id);
-                backend.powers.remove(&id);
-                backend.unrecognised.remove(&id);
+                backend.forget(id);
                 Some(InputEvent::Disconnected { id, at })
             }
             EventType::ButtonChanged(button, value, _) => {
@@ -229,7 +239,7 @@ impl Backend {
         gid: GamepadId,
         at: Timestamp,
     ) -> impl Iterator<Item = InputEvent> + use<> {
-        let id = device_id(gid);
+        let id = self.device_ids.get(gid);
         self.ids.insert(id, gid);
         let gamepad = self.gilrs.gamepad(gid);
         let info = self.info(&gamepad);
@@ -243,6 +253,50 @@ impl Backend {
             }
         });
         std::iter::once(InputEvent::Connected { id, info, at }).chain(controls)
+    }
+
+    /// WORKAROUND(gilrs-hotplug), ADR-0011: starts gilrs again to find a controller it
+    /// missed. The others keep their ids, so they stay in the list and selected.
+    fn restart_gilrs(&mut self, config: &BackendConfig) -> Vec<InputEvent> {
+        let started = Instant::now();
+        let Some(gilrs) = build_gilrs(config) else {
+            return Vec::new();
+        };
+        let old: HashMap<_, _> = self
+            .ids
+            .iter()
+            .filter_map(|(id, gid)| Some((late_access::node(&self.gilrs.gamepad(*gid))?, *id)))
+            .collect();
+        let kept: Vec<(GamepadId, DeviceId)> = gilrs
+            .gamepads()
+            .filter_map(|(gid, gp)| Some((gid, *old.get(&late_access::node(&gp)?)?)))
+            .collect();
+        self.gilrs = gilrs;
+        self.device_ids.restart(kept.iter().copied());
+
+        let mut gone: Vec<DeviceId> = self.ids.keys().copied().collect();
+        gone.retain(|id| !kept.iter().any(|(_, k)| k == id));
+        let mut out = Vec::new();
+        for id in gone {
+            self.forget(id);
+            out.push(InputEvent::Disconnected { id, at: now() });
+        }
+        let found: Vec<GamepadId> = self.gilrs.gamepads().map(|(gid, _)| gid).collect();
+        for gid in found {
+            out.extend(self.connected(gid, now()));
+        }
+        log::info!(
+            "a controller became accessible: gilrs restarted in {:?}",
+            started.elapsed()
+        );
+        out
+    }
+
+    fn forget(&mut self, id: DeviceId) {
+        self.ids.remove(&id);
+        self.rumbles.remove(&id);
+        self.powers.remove(&id);
+        self.unrecognised.remove(&id);
     }
 
     fn info(&self, gp: &Gamepad<'_>) -> DeviceInfo {
@@ -311,10 +365,6 @@ impl Backend {
             }
         }
     }
-}
-
-fn device_id(gid: GamepadId) -> DeviceId {
-    DeviceId(u32::try_from(usize::from(gid)).unwrap_or(u32::MAX))
 }
 
 fn timestamp(time: std::time::SystemTime) -> Timestamp {

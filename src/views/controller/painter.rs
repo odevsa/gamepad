@@ -1,11 +1,11 @@
 //! Paints a [`Geometry`] with live input on a gpui canvas (spec 003).
 //! Circles and rounded rectangles are GPU quads; only the body outline is a path.
 
-use super::geometry::{
-    Cmd, Control, Fit, Geometry, Pt, STICK_CAP_RATIO, Shape, geometry, illustration, stick_cap,
-    trigger_opacity,
+use super::transform::{Fit, stick_cap, trigger_opacity};
+use gamepad_core::layout::{
+    ButtonLabel, Cmd, Control, Direction, FaceShape, FaceTint, Geometry, LayoutKind, Pt,
+    STICK_CAP_RATIO, Shape, illustration,
 };
-use gamepad_core::layout::{ButtonLabel, Direction, FaceShape, FaceTint, LayoutKind};
 use gamepad_core::{Button, InputState, Side, Vec2};
 use gamepad_ui::theme::Theme;
 use gpui::{
@@ -272,7 +272,7 @@ fn paint(
     let Some((fit, stroke)) = fit_stroke(bounds, stroke) else {
         return;
     };
-    let g: &Geometry = geometry(snapshot.layout);
+    let g: &Geometry = snapshot.layout.geometry();
     let mut p = Painter {
         fit,
         stroke,
