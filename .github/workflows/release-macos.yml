@@ -52,8 +52,14 @@ jobs:
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.target }}
+
+      # Cargo uses the version pinned in rust-toolchain.toml (ADR-0008), not the
+      # action's `stable`, so the target must be added to the pinned toolchain.
+      - name: Add target to the pinned toolchain
+        shell: bash
+        run: |
+          rustup toolchain install
+          rustup target add ${{ matrix.target }}
 
       - name: Rust cache
         uses: swatinem/rust-cache@v2
