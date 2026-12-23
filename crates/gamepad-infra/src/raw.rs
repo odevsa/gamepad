@@ -1,6 +1,6 @@
 //! Raw controls of unrecognised devices (FR-002-14, FR-002-15, FR-008-12).
 
-use gamepad_core::raw::{RawControl, RawControls};
+use gamepad_core::raw::RawControls;
 use gamepad_core::{DeviceId, Guid, InputEvent, LayoutKind, Timestamp};
 use gilrs::{EventType, Gamepad};
 
@@ -116,8 +116,9 @@ fn hardware_direction(axis: gilrs::Axis, value: f32) -> f32 {
 
 #[cfg(target_os = "linux")]
 mod linux {
-    use super::{Gamepad, RawControl, RawControls};
+    use super::{Gamepad, RawControls};
     use evdev::{Device, EventType, KeyCode};
+    use gamepad_core::raw::RawControl;
     use gilrs::LinuxGamepadExt;
     use std::io;
 
