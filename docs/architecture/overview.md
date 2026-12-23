@@ -52,7 +52,7 @@ gamepad/                      # workspace root + the `gamepad` binary crate
 | `gamepad-ui` | `gamepad-theme`, gpui | `gamepad-core`, `gamepad-infra` (components are domain-agnostic) |
 | `gamepad` (bin) | everything | — |
 
-The rule is enforced by `scripts/check-architecture.sh` (run by `just lint`, CI and
+The rule is enforced by `scripts/check_architecture.py` (run by `just lint` and
 the Claude Code stop hook).
 
 ## 3. Runtime data flow

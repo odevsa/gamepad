@@ -47,8 +47,6 @@ fi
 SOURCE_ICON=""
 if [ -f "${ROOT_DIR}/assets/gamepad.svg" ]; then
   SOURCE_ICON="${ROOT_DIR}/assets/gamepad.svg"
-elif [ -f "${ROOT_DIR}/assets/gamepad.svg" ]; then
-  SOURCE_ICON="${ROOT_DIR}/assets/gamepad.svg"
 elif [ -f "${ROOT_DIR}/assets/icons/512x512/apps/gamepad.png" ]; then
   SOURCE_ICON="${ROOT_DIR}/assets/icons/512x512/apps/gamepad.png"
 fi
@@ -100,12 +98,13 @@ render_with_magick() {
 
 for size in "${SIZES[@]}"; do
   out_png="${TMP_DIR}/icon-${size}.png"
-  if command -v magick &>/dev/null; then
+  # rsvg-convert first: ImageMagick's built-in SVG renderer is incomplete.
+  if [[ "${SOURCE_ICON}" == *.svg ]] && command -v rsvg-convert &>/dev/null; then
+    rsvg-convert -w "${size}" -h "${size}" -f png -o "${out_png}" "${SOURCE_ICON}"
+  elif command -v magick &>/dev/null; then
     render_with_magick magick "${size}" "${out_png}"
   elif command -v convert &>/dev/null; then
     render_with_magick convert "${size}" "${out_png}"
-  elif command -v rsvg-convert &>/dev/null; then
-    rsvg-convert -w "${size}" -h "${size}" -f png -o "${out_png}" "${SOURCE_ICON}"
   elif command -v inkscape &>/dev/null; then
     inkscape -w "${size}" -h "${size}" -o "${out_png}" "${SOURCE_ICON}"
   else
@@ -222,6 +221,9 @@ if [ "$GEN_WINDOWS" = true ]; then
             "${TMP_DIR}/icon-128.png" \
             "${TMP_DIR}/icon-256.png" \
             "${WINDOWS_ASSETS}/gamepad.ico"
+  else
+    echo "Error: ImageMagick is required to generate gamepad.ico." >&2
+    exit 1
   fi
 fi
 
