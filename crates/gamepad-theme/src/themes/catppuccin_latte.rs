@@ -1,0 +1,31 @@
+//! Catppuccin Latte, after <https://catppuccin.com/palette>.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0xe6e9ef),
+    surface: Rgba::hex(0xeff1f5),
+    surface_raised: Rgba::hex(0xdce0e8),
+    border: Rgba::hex(0xccd0da),
+    border_strong: Rgba::hex(0xbcc0cc),
+    text: Rgba::hex(0x4c4f69),
+    text_muted: Rgba::hex(0x6c6f85),
+    text_subtle: Rgba::hex(0x8c8fa1),
+    accent: Rgba::hex(0x8839ef),
+    accent_hover: Rgba::hex(0x7527dc),
+    accent_soft: Rgba::hex(0x8839ef).with_alpha(0x1c),
+    accent_fg: Rgba::hex(0xffffff),
+    success: Rgba::hex(0x40a02b),
+    warning: Rgba::hex(0xfe640b),
+    danger: Rgba::hex(0xd20f39),
+    info: Rgba::hex(0x209fb5),
+    focus_ring: Rgba::hex(0x7287fd).with_alpha(0xb3),
+    overlay: Rgba::hex(0x000000).with_alpha(0x59),
+    shadow: Rgba::hex(0x000000).with_alpha(0x1f),
+    controller_line: Rgba::hex(0x7c7f93),
+    controller_fill: Rgba::hex(0xe6e9ef),
+    face_green: Rgba::hex(0x40a02b),
+    face_red: Rgba::hex(0xd20f39),
+    face_blue: Rgba::hex(0x1e66f5),
+    face_yellow: Rgba::hex(0xdf8e1d),
+    face_pink: Rgba::hex(0xea76cb),
+};

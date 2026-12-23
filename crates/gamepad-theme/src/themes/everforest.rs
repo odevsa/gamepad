@@ -1,0 +1,31 @@
+//! Everforest, after <https://github.com/sainnhe/everforest>.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0x232a2e),
+    surface: Rgba::hex(0x2d353b),
+    surface_raised: Rgba::hex(0x3d484d),
+    border: Rgba::hex(0x3d484d),
+    border_strong: Rgba::hex(0x56635f),
+    text: Rgba::hex(0xd3c6aa),
+    text_muted: Rgba::hex(0x9da9a0),
+    text_subtle: Rgba::hex(0x859289),
+    accent: Rgba::hex(0xa7c080),
+    accent_hover: Rgba::hex(0xb7cc97),
+    accent_soft: Rgba::hex(0xa7c080).with_alpha(0x2e),
+    accent_fg: Rgba::hex(0x232a2e),
+    success: Rgba::hex(0xa7c080),
+    warning: Rgba::hex(0xe69875),
+    danger: Rgba::hex(0xe67e80),
+    info: Rgba::hex(0x7fbbb3),
+    focus_ring: Rgba::hex(0x83c092).with_alpha(0xb3),
+    overlay: Rgba::hex(0x000000).with_alpha(0x8c),
+    shadow: Rgba::hex(0x000000).with_alpha(0x59),
+    controller_line: Rgba::hex(0x9da9a0),
+    controller_fill: Rgba::hex(0x343f44),
+    face_green: Rgba::hex(0xa7c080),
+    face_red: Rgba::hex(0xe67e80),
+    face_blue: Rgba::hex(0x7fbbb3),
+    face_yellow: Rgba::hex(0xdbbc7f),
+    face_pink: Rgba::hex(0xd699b6),
+};

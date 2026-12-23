@@ -1,0 +1,31 @@
+//! One Dark, after <https://github.com/atom/one-dark-syntax>.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0x21252b),
+    surface: Rgba::hex(0x282c34),
+    surface_raised: Rgba::hex(0x2c313a),
+    border: Rgba::hex(0x3a3f4b),
+    border_strong: Rgba::hex(0x4b5263),
+    text: Rgba::hex(0xabb2bf),
+    text_muted: Rgba::hex(0x9198a5),
+    text_subtle: Rgba::hex(0x6b7280),
+    accent: Rgba::hex(0x61afef),
+    accent_hover: Rgba::hex(0x7dbdf2),
+    accent_soft: Rgba::hex(0x61afef).with_alpha(0x2e),
+    accent_fg: Rgba::hex(0x21252b),
+    success: Rgba::hex(0x98c379),
+    warning: Rgba::hex(0xd19a66),
+    danger: Rgba::hex(0xe06c75),
+    info: Rgba::hex(0x56b6c2),
+    focus_ring: Rgba::hex(0x61afef).with_alpha(0xb3),
+    overlay: Rgba::hex(0x000000).with_alpha(0x8c),
+    shadow: Rgba::hex(0x000000).with_alpha(0x59),
+    controller_line: Rgba::hex(0x828997),
+    controller_fill: Rgba::hex(0x2c3039),
+    face_green: Rgba::hex(0x98c379),
+    face_red: Rgba::hex(0xe06c75),
+    face_blue: Rgba::hex(0x61afef),
+    face_yellow: Rgba::hex(0xe5c07b),
+    face_pink: Rgba::hex(0xc678dd),
+};

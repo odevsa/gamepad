@@ -1,0 +1,31 @@
+//! Gruvbox, after <https://github.com/morhetz/gruvbox>.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0x1d2021),
+    surface: Rgba::hex(0x282828),
+    surface_raised: Rgba::hex(0x3c3836),
+    border: Rgba::hex(0x3c3836),
+    border_strong: Rgba::hex(0x504945),
+    text: Rgba::hex(0xebdbb2),
+    text_muted: Rgba::hex(0xbdae93),
+    text_subtle: Rgba::hex(0x928374),
+    accent: Rgba::hex(0xfe8019),
+    accent_hover: Rgba::hex(0xfe9a47),
+    accent_soft: Rgba::hex(0xfe8019).with_alpha(0x2e),
+    accent_fg: Rgba::hex(0x1d2021),
+    success: Rgba::hex(0xb8bb26),
+    warning: Rgba::hex(0xfabd2f),
+    danger: Rgba::hex(0xfb4934),
+    info: Rgba::hex(0x83a598),
+    focus_ring: Rgba::hex(0xfe8019).with_alpha(0xb3),
+    overlay: Rgba::hex(0x000000).with_alpha(0x8c),
+    shadow: Rgba::hex(0x000000).with_alpha(0x59),
+    controller_line: Rgba::hex(0xa89984),
+    controller_fill: Rgba::hex(0x2e2c2a),
+    face_green: Rgba::hex(0xb8bb26),
+    face_red: Rgba::hex(0xfb4934),
+    face_blue: Rgba::hex(0x83a598),
+    face_yellow: Rgba::hex(0xfabd2f),
+    face_pink: Rgba::hex(0xd3869b),
+};

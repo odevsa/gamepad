@@ -1,0 +1,31 @@
+//! Solarized Dark, after <https://ethanschoonover.com/solarized>.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0x001e27),
+    surface: Rgba::hex(0x002b36),
+    surface_raised: Rgba::hex(0x073642),
+    border: Rgba::hex(0x0b3f4d),
+    border_strong: Rgba::hex(0x586e75),
+    text: Rgba::hex(0x93a1a1),
+    text_muted: Rgba::hex(0x839496),
+    text_subtle: Rgba::hex(0x657b83),
+    accent: Rgba::hex(0x268bd2),
+    accent_hover: Rgba::hex(0x4ba2dc),
+    accent_soft: Rgba::hex(0x268bd2).with_alpha(0x2e),
+    accent_fg: Rgba::hex(0x001e27),
+    success: Rgba::hex(0x859900),
+    warning: Rgba::hex(0xb58900),
+    danger: Rgba::hex(0xdc322f),
+    info: Rgba::hex(0x2aa198),
+    focus_ring: Rgba::hex(0x2aa198).with_alpha(0xb3),
+    overlay: Rgba::hex(0x000000).with_alpha(0x8c),
+    shadow: Rgba::hex(0x000000).with_alpha(0x59),
+    controller_line: Rgba::hex(0x839496),
+    controller_fill: Rgba::hex(0x04303c),
+    face_green: Rgba::hex(0x859900),
+    face_red: Rgba::hex(0xdc322f),
+    face_blue: Rgba::hex(0x268bd2),
+    face_yellow: Rgba::hex(0xb58900),
+    face_pink: Rgba::hex(0xd33682),
+};

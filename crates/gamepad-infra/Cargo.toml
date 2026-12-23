@@ -1,0 +1,23 @@
+[package]
+name = "gamepad-infra"
+description = "Adapters for Gamepad: gilrs input backend, settings file, OS locale, layout files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gamepad-core.workspace = true
+gilrs.workspace = true
+directories.workspace = true
+sys-locale.workspace = true
+log.workspace = true
+flume.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+evdev.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

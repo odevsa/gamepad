@@ -1,0 +1,31 @@
+//! Tokyo Night, after <https://github.com/folke/tokyonight.nvim>.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0x16161e),
+    surface: Rgba::hex(0x1a1b26),
+    surface_raised: Rgba::hex(0x292e42),
+    border: Rgba::hex(0x292e42),
+    border_strong: Rgba::hex(0x414868),
+    text: Rgba::hex(0xc0caf5),
+    text_muted: Rgba::hex(0xa9b1d6),
+    text_subtle: Rgba::hex(0x737aa2),
+    accent: Rgba::hex(0x7aa2f7),
+    accent_hover: Rgba::hex(0x94b4f9),
+    accent_soft: Rgba::hex(0x7aa2f7).with_alpha(0x2e),
+    accent_fg: Rgba::hex(0x16161e),
+    success: Rgba::hex(0x9ece6a),
+    warning: Rgba::hex(0xff9e64),
+    danger: Rgba::hex(0xf7768e),
+    info: Rgba::hex(0x7dcfff),
+    focus_ring: Rgba::hex(0xbb9af7).with_alpha(0xb3),
+    overlay: Rgba::hex(0x000000).with_alpha(0x8c),
+    shadow: Rgba::hex(0x000000).with_alpha(0x59),
+    controller_line: Rgba::hex(0x828bb8),
+    controller_fill: Rgba::hex(0x1f2130),
+    face_green: Rgba::hex(0x9ece6a),
+    face_red: Rgba::hex(0xf7768e),
+    face_blue: Rgba::hex(0x7aa2f7),
+    face_yellow: Rgba::hex(0xe0af68),
+    face_pink: Rgba::hex(0xbb9af7),
+};

@@ -1,0 +1,31 @@
+//! Rosé Pine, after <https://rosepinetheme.com/palette>.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0x191724),
+    surface: Rgba::hex(0x1f1d2e),
+    surface_raised: Rgba::hex(0x26233a),
+    border: Rgba::hex(0x2f2c44),
+    border_strong: Rgba::hex(0x524f67),
+    text: Rgba::hex(0xe0def4),
+    text_muted: Rgba::hex(0x908caa),
+    text_subtle: Rgba::hex(0x6e6a86),
+    accent: Rgba::hex(0xc4a7e7),
+    accent_hover: Rgba::hex(0xd3bcee),
+    accent_soft: Rgba::hex(0xc4a7e7).with_alpha(0x2e),
+    accent_fg: Rgba::hex(0x191724),
+    success: Rgba::hex(0x95b1ac),
+    warning: Rgba::hex(0xf6c177),
+    danger: Rgba::hex(0xeb6f92),
+    info: Rgba::hex(0x9ccfd8),
+    focus_ring: Rgba::hex(0xebbcba).with_alpha(0xb3),
+    overlay: Rgba::hex(0x000000).with_alpha(0x8c),
+    shadow: Rgba::hex(0x000000).with_alpha(0x59),
+    controller_line: Rgba::hex(0x908caa),
+    controller_fill: Rgba::hex(0x232136),
+    face_green: Rgba::hex(0x95b1ac),
+    face_red: Rgba::hex(0xeb6f92),
+    face_blue: Rgba::hex(0x3e8fb0),
+    face_yellow: Rgba::hex(0xf6c177),
+    face_pink: Rgba::hex(0xebbcba),
+};

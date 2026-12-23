@@ -1,0 +1,13 @@
+[package]
+name = "gamepad-ui"
+description = "Reusable themed gpui component library for Gamepad (domain-agnostic)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gamepad-theme.workspace = true
+gpui.workspace = true
+
+[lints]
+workspace = true

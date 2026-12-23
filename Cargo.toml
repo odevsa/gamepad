@@ -1,18 +1,77 @@
-[package]
-name = "gamepad"
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+authors = ["odevsa"]
+repository = "https://github.com/odevsa/gamepad"
+
+[workspace.dependencies]
+gamepad-core = { path = "crates/gamepad-core" }
+gamepad-i18n = { path = "crates/gamepad-i18n" }
+gamepad-theme = { path = "crates/gamepad-theme" }
+gamepad-infra = { path = "crates/gamepad-infra" }
+gamepad-ui = { path = "crates/gamepad-ui" }
+gpui = "0.3"
+# `wayland`/`x11` are required on Linux: without them gpui runs headless (no window).
+gpui_platform = { version = "0.3", features = ["wayland", "x11"] }
+gilrs = "0.11"
+# Linux force feedback: one effect per test (ADR-0009).
+evdev = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+directories = "6"
+sys-locale = "0.3"
+log = "0.4"
+env_logger = "0.11"
+flume = "0.11"
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+
+[package]
+name = "gamepad"
+description = "Gamepad / joystick tester"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
 
 [dependencies]
-iced = { version = "0.13", features = ["tokio", "canvas"] }
-gilrs = "0.10"
-dark-light = "1.0"
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
+gamepad-core.workspace = true
+gamepad-i18n.workspace = true
+gamepad-theme.workspace = true
+gamepad-infra.workspace = true
+gamepad-ui.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+log.workspace = true
+env_logger.workspace = true
+flume.workspace = true
 
-[package.metadata.deb]
-assets = [
-    ["target/release/gamepad", "usr/bin/gamepad", "755"],
-    ["assets/gamepad.desktop", "usr/share/applications/gamepad.desktop", "644"],
-    ["assets/gamepad.png", "usr/share/icons/hicolor/512x512/apps/gamepad.png", "644"],
-]
+[build-dependencies]
+winres = "0.1"
+
+[lints]
+workspace = true
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 2

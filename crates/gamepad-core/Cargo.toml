@@ -1,0 +1,15 @@
+[package]
+name = "gamepad-core"
+description = "Domain and application layer of Gamepad (pure: no I/O, no UI)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gamepad-i18n.workspace = true
+gamepad-theme.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

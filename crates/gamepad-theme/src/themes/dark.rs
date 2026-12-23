@@ -1,0 +1,31 @@
+//! Neutral dark theme.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0x0e1014),
+    surface: Rgba::hex(0x15181d),
+    surface_raised: Rgba::hex(0x1d2128),
+    border: Rgba::hex(0x252a32),
+    border_strong: Rgba::hex(0x363c46),
+    text: Rgba::hex(0xe7e9ed),
+    text_muted: Rgba::hex(0x9aa2ae),
+    text_subtle: Rgba::hex(0x6b7380),
+    accent: Rgba::hex(0x818cf8),
+    accent_hover: Rgba::hex(0x99a2fa),
+    accent_soft: Rgba::hex(0x818cf8).with_alpha(0x26),
+    accent_fg: Rgba::hex(0x0b0d12),
+    success: Rgba::hex(0x4ade80),
+    warning: Rgba::hex(0xfbbf24),
+    danger: Rgba::hex(0xf87171),
+    info: Rgba::hex(0x38bdf8),
+    focus_ring: Rgba::hex(0x818cf8).with_alpha(0xa6),
+    overlay: Rgba::hex(0x000000).with_alpha(0x8c),
+    shadow: Rgba::hex(0x000000).with_alpha(0x59),
+    controller_line: Rgba::hex(0x8b93a1),
+    controller_fill: Rgba::hex(0x191c22),
+    face_green: Rgba::hex(0x22c55e),
+    face_red: Rgba::hex(0xef4444),
+    face_blue: Rgba::hex(0x3b82f6),
+    face_yellow: Rgba::hex(0xeab308),
+    face_pink: Rgba::hex(0xec4899),
+};

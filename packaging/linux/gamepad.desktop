@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Gamepad
+GenericName=Gamepad Tester
+Comment=Test gamepads and joysticks: buttons, sticks, triggers, rumble and drift
+Keywords=gamepad;joystick;controller;tester;xbox;playstation;
+Exec=gamepad
+Icon=gamepad
+Terminal=false
+Categories=Game;Utility;
+StartupNotify=true
+StartupWMClass=io.github.odevsa.gamepad

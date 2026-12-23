@@ -1,0 +1,31 @@
+//! Monokai, after <https://monokai.pro>.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0x1e1f1c),
+    surface: Rgba::hex(0x272822),
+    surface_raised: Rgba::hex(0x3e3d32),
+    border: Rgba::hex(0x3b3c35),
+    border_strong: Rgba::hex(0x575849),
+    text: Rgba::hex(0xf8f8f2),
+    text_muted: Rgba::hex(0xc0bfae),
+    text_subtle: Rgba::hex(0x8f8b76),
+    accent: Rgba::hex(0xa6e22e),
+    accent_hover: Rgba::hex(0xb9e85a),
+    accent_soft: Rgba::hex(0xa6e22e).with_alpha(0x2e),
+    accent_fg: Rgba::hex(0x1e1f1c),
+    success: Rgba::hex(0xa6e22e),
+    warning: Rgba::hex(0xfd971f),
+    danger: Rgba::hex(0xf92672),
+    info: Rgba::hex(0x66d9ef),
+    focus_ring: Rgba::hex(0x66d9ef).with_alpha(0xb3),
+    overlay: Rgba::hex(0x000000).with_alpha(0x8c),
+    shadow: Rgba::hex(0x000000).with_alpha(0x59),
+    controller_line: Rgba::hex(0xa59f85),
+    controller_fill: Rgba::hex(0x2d2e27),
+    face_green: Rgba::hex(0xa6e22e),
+    face_red: Rgba::hex(0xf92672),
+    face_blue: Rgba::hex(0x66d9ef),
+    face_yellow: Rgba::hex(0xe6db74),
+    face_pink: Rgba::hex(0xae81ff),
+};

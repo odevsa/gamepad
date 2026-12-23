@@ -1,33 +1,33 @@
-.PHONY: version build release help
+# Gamepad - Makefile wrapper forwarding to just (https://github.com/casey/just).
+# All canonical tasks are defined in the justfile.
 
-%:
-	@:
+.PHONY: default
+default:
+	@just
+
+ifeq (version,$(firstword $(MAKECMDGOALS)))
+  VERSION_ARG := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+  $(eval $(VERSION_ARG):;@:)
+endif
+
+ifeq (release,$(firstword $(MAKECMDGOALS)))
+  RELEASE_ARG := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+  $(eval $(RELEASE_ARG):;@:)
+endif
+
+ifeq (icons,$(firstword $(MAKECMDGOALS)))
+  ICONS_ARG := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+  $(eval $(ICONS_ARG):;@:)
+endif
 
 version:
-	@VERSION="$(filter-out $@,$(MAKECMDGOALS))"; \
-	if [ -z "$$VERSION" ]; then \
-		echo "Error: Missing version. Ex: make version 1.2.3"; \
-		exit 1; \
-	fi; \
-	awk -v new_ver="$$VERSION" '/^\[package\]/ {p=1} /^version =/ && p {sub(/".*"/, "\"" new_ver "\""); p=0} 1' Cargo.toml > Cargo.toml.tmp && mv Cargo.toml.tmp Cargo.toml; \
-	sed -i 's/"tag_name": "v[^"]*"/"tag_name": "v'"$$VERSION"'"/' .mock/event.json; \
-	echo "Updated version: $$VERSION";
-
-build:
-	cargo build --release
+	@just version $(VERSION_ARG)
 
 release:
-	@if ! command -v act &> /dev/null; then \
-		echo "Error: 'act' is not installed. Please install it to run the release workflow."; \
-		exit 1; \
-	fi; \
-	act release -e .mock/event.json --artifact-server-path ./dist
+	@just release $(RELEASE_ARG)
 
-help:
-	@echo "Usage: make <target>"
-	@echo
-	@echo "Available targets:"
-	@echo "  build        Build the project in release mode"
-	@echo "  release      Run GitHub Actions release workflow using act"
-	@echo "  version      Update project version: make version X.Y.Z"
-	@echo "  help         Show this help message"
+icons:
+	@just icons $(if $(ICONS_ARG),$(ICONS_ARG),all)
+
+%:
+	@just "$@"

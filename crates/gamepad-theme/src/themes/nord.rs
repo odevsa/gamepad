@@ -1,0 +1,31 @@
+//! Nord, after <https://www.nordtheme.com/docs/colors-and-palettes>.
+use crate::{Palette, Rgba};
+
+pub(crate) const PALETTE: Palette = Palette {
+    background: Rgba::hex(0x272c36),
+    surface: Rgba::hex(0x2e3440),
+    surface_raised: Rgba::hex(0x3b4252),
+    border: Rgba::hex(0x3b4252),
+    border_strong: Rgba::hex(0x4c566a),
+    text: Rgba::hex(0xeceff4),
+    text_muted: Rgba::hex(0xd8dee9),
+    text_subtle: Rgba::hex(0x7b88a1),
+    accent: Rgba::hex(0x88c0d0),
+    accent_hover: Rgba::hex(0x9fcddb),
+    accent_soft: Rgba::hex(0x88c0d0).with_alpha(0x2e),
+    accent_fg: Rgba::hex(0x2e3440),
+    success: Rgba::hex(0xa3be8c),
+    warning: Rgba::hex(0xd08770),
+    danger: Rgba::hex(0xbf616a),
+    info: Rgba::hex(0x81a1c1),
+    focus_ring: Rgba::hex(0x8fbcbb).with_alpha(0xb3),
+    overlay: Rgba::hex(0x000000).with_alpha(0x8c),
+    shadow: Rgba::hex(0x000000).with_alpha(0x59),
+    controller_line: Rgba::hex(0x9aa5b8),
+    controller_fill: Rgba::hex(0x343b49),
+    face_green: Rgba::hex(0xa3be8c),
+    face_red: Rgba::hex(0xbf616a),
+    face_blue: Rgba::hex(0x81a1c1),
+    face_yellow: Rgba::hex(0xebcb8b),
+    face_pink: Rgba::hex(0xb48ead),
+};

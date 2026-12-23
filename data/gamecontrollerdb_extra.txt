@@ -1,0 +1,11 @@
+# Mappings missing from data/sdl/gamecontrollerdb.txt (FR-008-09). Same SDL format.
+# They win over that file; drop a line here once upstream has it.
+
+# Xbox Series controller over Bluetooth, firmware 5.23 (045e:0b13 version 0523)
+050000005e040000130b000023050000,Xbox Series Controller,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,misc1:b15,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,platform:Linux,
+
+# Single Joy-Cons over Bluetooth, held upright (FR-008-14). Upstream maps them sideways.
+# Button numbers are those of kernels whose hid-nintendo reports only the buttons each
+# Joy-Con has (checked on 7.3). SL/SR use the shoulder slots of the missing half.
+050000007e0500000620000001800000,Nintendo Switch Left Joy-Con,back:b5,dpdown:b8,dpleft:b9,dpright:b10,dpup:b7,guide:b0,leftshoulder:b1,leftstick:b6,lefttrigger:b3,leftx:a0,lefty:a1,rightshoulder:b2,righttrigger:b4,platform:Linux,
+050000007e0500000720000001800000,Nintendo Switch Right Joy-Con,a:b0,b:b1,guide:b9,leftshoulder:b4,lefttrigger:b6,rightshoulder:b5,rightstick:b10,righttrigger:b7,rightx:a0,righty:a1,start:b8,x:b3,y:b2,platform:Linux,
